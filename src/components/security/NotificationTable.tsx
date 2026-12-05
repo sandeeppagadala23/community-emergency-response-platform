@@ -13,7 +13,7 @@ interface NotificationTableProps {
 
 export const NotificationTable: React.FC<NotificationTableProps> = ({
   notifications,
-  isLoading = false,
+  isLoading: _isLoading = false,
 }) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedFailures, setExpandedFailures] = useState<Set<string>>(new Set());
@@ -38,7 +38,7 @@ export const NotificationTable: React.FC<NotificationTableProps> = ({
     <div className="border border-rule dark:border-rule-dark rounded-control bg-surface dark:bg-surface-dark overflow-x-auto shadow-sm">
       <table className="w-full text-left text-xs border-collapse">
         <thead>
-          <tr className="border-b border-rule dark:border-rule-dark bg-stone-100/70 dark:bg-stone-900/60 font-semibold text-ink-muted dark:text-ink-muted-dark uppercase tracking-wider text-[11px]">
+          <tr className="border-b border-rule dark:border-rule-dark bg-slate-100/70 dark:bg-slate-900/60 font-semibold text-ink-muted dark:text-ink-muted-dark uppercase tracking-wider text-[11px]">
             <th className="py-2.5 px-3">Recipient</th>
             <th className="py-2.5 px-3">Channel</th>
             <th className="py-2.5 px-3">Status</th>
@@ -65,7 +65,7 @@ export const NotificationTable: React.FC<NotificationTableProps> = ({
                   <tr
                     className={`transition-colors duration-150 ${
                       isFailed ? 'bg-signal-light/30 dark:bg-signal-light-dark/20' : ''
-                    } hover:bg-stone-50 dark:hover:bg-stone-800/40`}
+                    } hover:bg-slate-50 dark:hover:bg-slate-800/40`}
                   >
                     {/* Recipient */}
                     <td className="py-2.5 px-3 whitespace-nowrap">

@@ -190,7 +190,7 @@ export const SosStatusPage: React.FC = () => {
         <div className="mt-4 pt-3 border-t border-rule dark:border-rule-dark flex items-center justify-between text-xs font-mono">
           <span className="text-ink-muted dark:text-ink-muted-dark">Incident Reference:</span>
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-action dark:text-teal-400 bg-paper dark:bg-paper-dark px-2 py-0.5 rounded border border-rule dark:border-rule-dark">
+            <span className="font-semibold text-action dark:text-blue-400 bg-paper dark:bg-paper-dark px-2 py-0.5 rounded border border-rule dark:border-rule-dark">
               {statusData.id}
             </span>
             <button
@@ -215,7 +215,7 @@ export const SosStatusPage: React.FC = () => {
         </h2>
 
         {/* Summary Line in Plain Words */}
-        <div className="p-3 bg-stone-50 dark:bg-stone-900 rounded-control border border-rule dark:border-rule-dark mb-4 text-xs text-ink dark:text-ink-dark leading-relaxed">
+        <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-control border border-rule dark:border-rule-dark mb-4 text-xs text-ink dark:text-ink-dark leading-relaxed">
           <p className="font-medium">
             {counts.sent} of {counts.total_recipients} recipients have an in-app notification.{' '}
             {counts.delivered > 0

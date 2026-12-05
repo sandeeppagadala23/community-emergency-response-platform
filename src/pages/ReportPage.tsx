@@ -485,7 +485,7 @@ export const ReportPage: React.FC = () => {
             type="button"
             onClick={() => navigate(role === 'RESIDENT' ? '/sos' : '/incidents')}
             disabled={isSubmitting}
-            className="rounded-control border border-rule px-4 py-2 text-xs font-semibold text-ink-muted hover:bg-stone-100 disabled:opacity-50 dark:border-rule-dark dark:text-ink-muted-dark dark:hover:bg-stone-800"
+            className="rounded-control border border-rule px-4 py-2 text-xs font-semibold text-ink-muted hover:bg-slate-100 disabled:opacity-50 dark:border-rule-dark dark:text-ink-muted-dark dark:hover:bg-slate-800"
           >
             Cancel
           </button>
@@ -515,7 +515,7 @@ export const ReportPage: React.FC = () => {
                 void loadReports();
               }}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 rounded-control border border-rule px-3 py-1.5 text-xs font-semibold text-ink-muted hover:bg-stone-100 disabled:opacity-50 dark:border-rule-dark dark:text-ink-muted-dark dark:hover:bg-stone-800"
+              className="inline-flex items-center gap-1.5 rounded-control border border-rule px-3 py-1.5 text-xs font-semibold text-ink-muted hover:bg-slate-100 disabled:opacity-50 dark:border-rule-dark dark:text-ink-muted-dark dark:hover:bg-slate-800"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
               Refresh
@@ -583,7 +583,7 @@ export const ReportPage: React.FC = () => {
                 setLoadError(null);
                 void loadReports();
               }}
-              className="mt-2 font-semibold text-action dark:text-teal-400"
+              className="mt-2 font-semibold text-action dark:text-blue-400"
             >
               Retry loading reports
             </button>
@@ -610,7 +610,7 @@ export const ReportPage: React.FC = () => {
                   <h3 className="font-semibold text-ink dark:text-ink-dark">
                     {report.title || report.incident_type_display} · #{report.id}
                   </h3>
-                  <span className="rounded-control border border-action/30 bg-action-light px-2 py-0.5 text-[11px] font-semibold text-action dark:text-teal-400">
+                  <span className="rounded-control border border-action/30 bg-action-light px-2 py-0.5 text-[11px] font-semibold text-action dark:text-blue-400">
                     {report.status_display}
                   </span>
                 </div>
@@ -641,7 +641,7 @@ export const ReportPage: React.FC = () => {
                   {report.responded_by_username ? ` · Response by ${report.responded_by_username}` : ''}
                 </p>
                 {report.response_notes && (
-                  <p className="rounded-control bg-stone-50 p-3 text-sm text-ink dark:bg-stone-900 dark:text-ink-dark">
+                  <p className="rounded-control bg-slate-50 p-3 text-sm text-ink dark:bg-slate-900 dark:text-ink-dark">
                     {report.response_notes}
                   </p>
                 )}

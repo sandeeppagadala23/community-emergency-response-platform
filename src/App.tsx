@@ -1,16 +1,17 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { AppShell } from './components/layout/AppShell';
-import { ReportPage } from './pages/ReportPage';
 import { PermissionDenied } from './components/common/PermissionDenied';
 import { NotFound } from './components/common/NotFound';
-import { PwaStatus } from './components/common/PwaStatus';
+import { LoginPage } from './pages/LoginPage';
 import { UserRole } from './types/auth';
 
-const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
+const PwaStatus = lazy(() => import('./components/common/PwaStatus').then((m) => ({ default: m.PwaStatus })));
+const ReportPage = lazy(() => import('./pages/ReportPage').then((m) => ({ default: m.ReportPage })));
+
 const RegisterPage = lazy(() => import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })));
 const SosHomePage = lazy(() => import('./pages/SosHomePage').then((m) => ({ default: m.SosHomePage })));
 const GuardianContactsPage = lazy(() => import('./pages/GuardianContactsPage').then((m) => ({ default: m.GuardianContactsPage })));
@@ -87,13 +88,37 @@ const RegisterRoute: React.FC = () => {
   return <RegisterPage />;
 };
 
+const DeferredPwaStatus: React.FC = () => {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => setReady(true), { timeout: 1500 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = setTimeout(() => setReady(true), 800);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <PwaStatus />
+    </Suspense>
+  );
+};
+
 export const App: React.FC = () => {
   return (
     <ThemeProvider>
       <LanguageProvider>
         <AuthProvider>
           <>
-            <PwaStatus />
+            <DeferredPwaStatus />
             <BrowserRouter>
               <Suspense fallback={<RouteLoadingFallback />}>
                 <Routes>

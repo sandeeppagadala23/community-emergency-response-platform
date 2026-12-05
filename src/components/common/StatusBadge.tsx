@@ -30,6 +30,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
 
   const renderIcon = () => {
     switch (status) {
+      case 'PENDING':
       case 'OPEN':
         return <AlertTriangle className="w-3.5 h-3.5 mr-1 text-signal shrink-0" strokeWidth={1.75} />;
       case 'INVESTIGATING':
@@ -41,7 +42,8 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
       case 'DELIVERED':
       case 'READ':
         return <CheckCircle2 className="w-3.5 h-3.5 mr-1 text-ok shrink-0" strokeWidth={1.75} />;
-      case 'PENDING':
+      case 'CANCELLED':
+        return <XCircle className="w-3.5 h-3.5 mr-1 text-ink-muted shrink-0" strokeWidth={1.75} />;
       case 'SIMULATED':
         return <Clock className="w-3.5 h-3.5 mr-1 text-warn-text shrink-0" strokeWidth={1.75} />;
       case 'SENT':

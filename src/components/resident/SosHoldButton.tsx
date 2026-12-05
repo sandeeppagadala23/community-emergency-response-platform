@@ -190,7 +190,7 @@ export const SosHoldButton: React.FC<SosHoldButtonProps> = ({
         <button
           type="button"
           onClick={() => setShowAccessibleDialog(true)}
-          className="mt-2 text-xs text-action dark:text-teal-400 underline underline-offset-2 hover:text-action-hover focus-visible:outline-none"
+          className="mt-2 text-xs text-action dark:text-blue-400 underline underline-offset-2 hover:text-action-hover focus-visible:outline-none"
         >
           Can't hold? Tap for one-click confirmation
         </button>
@@ -230,7 +230,7 @@ export const SosHoldButton: React.FC<SosHoldButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAccessibleDialog(false)}
-                className="w-full py-2.5 px-4 bg-stone-100 dark:bg-stone-800 text-ink dark:text-ink-dark rounded-control text-xs font-medium hover:bg-stone-200 transition-colors"
+                className="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 text-ink dark:text-ink-dark rounded-control text-xs font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
               >
                 Cancel
               </button>

@@ -26,11 +26,22 @@ from users.guardian import get_linked_resident_ids, get_user_profile
 
 
 def registered_location_text(user):
-    flats = user.flats.select_related("block", "block__society").order_by(
-        "block__society__name",
-        "block__name",
-        "flat_number",
-    )
+    cache = getattr(user, "_prefetched_objects_cache", {})
+    if "flats" in cache:
+        flats = sorted(
+            user.flats.all(),
+            key=lambda flat: (
+                flat.block.society.name,
+                flat.block.name,
+                flat.flat_number,
+            ),
+        )
+    else:
+        flats = user.flats.select_related("block", "block__society").order_by(
+            "block__society__name",
+            "block__name",
+            "flat_number",
+        )
     return "; ".join(
         f"{flat.block.name}-{flat.flat_number}, {flat.block.society.name}"
         for flat in flats
@@ -50,7 +61,11 @@ def can_view_all_sos_alerts(user):
 
 
 def visible_sos_alerts(user):
-    alerts = SOSAlert.objects.select_related("reporter").prefetch_related("reporter__flats__block")
+    alerts = SOSAlert.objects.select_related(
+        "reporter",
+        "acknowledged_by",
+        "resolved_by",
+    ).prefetch_related("reporter__flats__block")
     if can_view_all_sos_alerts(user):
         return alerts
     profile = get_user_profile(user)
@@ -543,6 +558,7 @@ def my_sos_notifications(request):
         SOSNotification.objects
         .filter(recipient=request.user, channel="IN_APP")
         .select_related("alert", "report", "alert__reporter", "report__reporter")
+        .prefetch_related("alert__reporter__flats__block__society")
         .order_by("-created_at")
     )
 

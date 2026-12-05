@@ -27,12 +27,20 @@ class UserAuthenticationTests(TestCase):
 
     def test_root_url_redirects_unauthenticated_to_login(self):
         response = self.client.get("/")
-        self.assertRedirects(response, reverse("login"))
+        self.assertRedirects(
+            response,
+            "https://community-emergency-response-platfo-chi.vercel.app/",
+            fetch_redirect_response=False,
+        )
 
     def test_root_url_redirects_authenticated_to_dashboard(self):
         self.client.force_login(self.user)
         response = self.client.get("/")
-        self.assertRedirects(response, reverse("dashboard"))
+        self.assertRedirects(
+            response,
+            "https://community-emergency-response-platfo-chi.vercel.app/",
+            fetch_redirect_response=False,
+        )
 
     def test_login_page_loads(self):
         response = self.client.get(reverse("login"))

@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { incidentService } from '../services/incidentService';
@@ -14,7 +14,7 @@ import { StatusBadge } from '../components/common/StatusBadge';
 import { EmptyState } from '../components/common/EmptyState';
 import { SkeletonTable, SkeletonRow } from '../components/common/Skeleton';
 import { formatIstTime } from '../utils/dateUtils';
-import { AlertTriangle, ChevronRight, ContactRound, FilePlus2, FileText, MapPin, RefreshCw } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, ChevronRight, ContactRound, FilePlus2, FileText, MapPin, RefreshCw } from 'lucide-react';
 
 export const IncidentListPage: React.FC = () => {
   const { user, role } = useAuth();
@@ -31,8 +31,10 @@ export const IncidentListPage: React.FC = () => {
   const [guardianTab, setGuardianTab] = useState<'alerts' | 'reports'>('alerts');
   const incidentsInFlightRef = useRef(false);
   const reportsInFlightRef = useRef(false);
+  const incidentsSnapshotRef = useRef<string>('');
+  const reportsSnapshotRef = useRef<string>('');
 
-  const fetchIncidents = async (silent = false, initialLoad = false) => {
+  const fetchIncidents = useCallback(async (silent = false, initialLoad = false) => {
     if (incidentsInFlightRef.current) return;
     if (silent && typeof document !== 'undefined' && document.visibilityState === 'hidden') {
       return;
@@ -44,7 +46,11 @@ export const IncidentListPage: React.FC = () => {
 
     try {
       const data = await incidentService.getIncidents();
-      setIncidents(data);
+      const nextSnapshot = JSON.stringify(data);
+      if (nextSnapshot !== incidentsSnapshotRef.current) {
+        incidentsSnapshotRef.current = nextSnapshot;
+        setIncidents(data);
+      }
       setLastUpdated(formatIstTime(new Date().toISOString(), '24h'));
       setLoadError(null);
     } catch (error: unknown) {
@@ -54,9 +60,9 @@ export const IncidentListPage: React.FC = () => {
       setIsLoading(false);
       setIsRefreshing(false);
     }
-  };
+  }, []);
 
-  const fetchGuardianData = async (silent = false) => {
+  const fetchGuardianData = useCallback(async (silent = false) => {
     if (role !== 'GUARDIAN') return;
     if (reportsInFlightRef.current) return;
     if (silent && typeof document !== 'undefined' && document.visibilityState === 'hidden') {
@@ -74,7 +80,11 @@ export const IncidentListPage: React.FC = () => {
         // In silent polling mode, fetch live reports; contacts do not change frequently
         const reportsData = await reportService.getReports().catch(() => null);
         if (reportsData) {
-          setReports(reportsData);
+          const nextSnapshot = JSON.stringify(reportsData);
+          if (nextSnapshot !== reportsSnapshotRef.current) {
+            reportsSnapshotRef.current = nextSnapshot;
+            setReports(reportsData);
+          }
         }
       } else {
         const [reportsData, contactsData] = await Promise.all([
@@ -84,6 +94,7 @@ export const IncidentListPage: React.FC = () => {
           }),
           contactService.getContacts().catch(() => [] as GuardianContact[]),
         ]);
+        reportsSnapshotRef.current = JSON.stringify(reportsData);
         setReports(reportsData);
         setGuardianContacts(contactsData);
       }
@@ -97,7 +108,7 @@ export const IncidentListPage: React.FC = () => {
         setIsLoadingReports(false);
       }
     }
-  };
+  }, [role]);
 
   useEffect(() => {
     let isMounted = true;
@@ -130,7 +141,7 @@ export const IncidentListPage: React.FC = () => {
       clearInterval(interval);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [user, role]);
+  }, [user, role, fetchIncidents, fetchGuardianData]);
 
   const isDeskRole = role === 'SECURITY' || role === 'ADMIN';
 
@@ -154,7 +165,7 @@ export const IncidentListPage: React.FC = () => {
                 : 'Emergency Alerts'}
           </h1>
 
-          <p className="text-xs text-ink-muted dark:text-ink-muted-dark mt-0.5">
+          <p className="text-xs text-slate-600 dark:text-ink-muted-dark mt-0.5">
             {role === 'GUARDIAN'
               ? 'Showing alerts and reports for residents linked to your verified guardian contacts.'
               : role === 'VOLUNTEER'
@@ -233,7 +244,7 @@ export const IncidentListPage: React.FC = () => {
             className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-control transition-colors ${
               guardianTab === 'alerts'
                 ? 'bg-action text-white'
-                : 'text-ink-muted hover:text-ink hover:bg-stone-100 dark:text-ink-muted-dark dark:hover:bg-stone-800'
+                : 'text-ink-muted hover:text-ink hover:bg-slate-100 dark:text-ink-muted-dark dark:hover:bg-slate-800'
             }`}
           >
             <AlertTriangle className="w-3.5 h-3.5" />
@@ -245,7 +256,7 @@ export const IncidentListPage: React.FC = () => {
             className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-control transition-colors ${
               guardianTab === 'reports'
                 ? 'bg-action text-white'
-                : 'text-ink-muted hover:text-ink hover:bg-stone-100 dark:text-ink-muted-dark dark:hover:bg-stone-800'
+                : 'text-ink-muted hover:text-ink hover:bg-slate-100 dark:text-ink-muted-dark dark:hover:bg-slate-800'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -265,7 +276,7 @@ export const IncidentListPage: React.FC = () => {
               type="button"
               onClick={() => void fetchGuardianData()}
               disabled={isLoadingReports}
-              className="inline-flex items-center gap-1 rounded-control border border-rule px-2.5 py-1 text-xs font-semibold text-ink-muted hover:bg-stone-100 disabled:opacity-50 dark:border-rule-dark dark:text-ink-muted-dark dark:hover:bg-stone-800"
+              className="inline-flex items-center gap-1 rounded-control border border-rule px-2.5 py-1 text-xs font-semibold text-ink-muted hover:bg-slate-100 disabled:opacity-50 dark:border-rule-dark dark:text-ink-muted-dark dark:hover:bg-slate-800"
             >
               <RefreshCw className={`w-3 h-3 ${isLoadingReports ? 'animate-spin' : ''}`} />
               Refresh
@@ -312,7 +323,7 @@ export const IncidentListPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <p className="whitespace-pre-wrap text-sm text-ink dark:text-ink-dark bg-stone-50 dark:bg-stone-900 p-2.5 rounded-control border border-rule dark:border-rule-dark">
+                  <p className="whitespace-pre-wrap text-sm text-ink dark:text-ink-dark bg-slate-50 dark:bg-slate-900 p-2.5 rounded-control border border-rule dark:border-rule-dark">
                     {report.description}
                   </p>
 
@@ -337,6 +348,17 @@ export const IncidentListPage: React.FC = () => {
                       {report.response_notes}
                     </div>
                   )}
+
+                  <div className="pt-2 flex justify-end">
+                    <Link
+                      to={`/reports#report-${report.id}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-action text-action hover:bg-action hover:text-white dark:hover:bg-action dark:hover:text-white text-xs font-semibold transition-colors"
+                      aria-label={`Open report ${report.id}`}
+                    >
+                      <span>Open Report</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>
@@ -414,7 +436,7 @@ export const IncidentListPage: React.FC = () => {
                       </div>
 
                       {inc.description && (
-                        <p className="text-xs text-ink dark:text-ink-dark bg-stone-50 dark:bg-stone-900 p-2 rounded-control border border-rule dark:border-rule-dark">
+                        <p className="text-xs text-ink dark:text-ink-dark bg-slate-50 dark:bg-slate-900 p-2 rounded-control border border-rule dark:border-rule-dark">
                           "{inc.description}"
                         </p>
                       )}
@@ -422,12 +444,18 @@ export const IncidentListPage: React.FC = () => {
                       <div className="flex items-center justify-between pt-1 border-t border-rule dark:border-rule-dark text-[11px] font-mono text-ink-muted">
                         <span>ID: {inc.id}</span>
 
-                        {inc.has_location && (
-                          <span className="text-ok font-sans font-medium flex items-center gap-1">
-                            <MapPin className="w-3 h-3" />
-                            Location available
+                        <div className="flex items-center gap-2">
+                          {inc.has_location && (
+                            <span className="text-ok font-sans font-medium flex items-center gap-1">
+                              <MapPin className="w-3 h-3" />
+                              Location available
+                            </span>
+                          )}
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-action/50 bg-action-light/40 dark:bg-action-light-dark/30 text-action dark:text-blue-400 font-semibold text-xs">
+                            Open Details
+                            <ArrowUpRight className="w-3 h-3" strokeWidth={2} />
                           </span>
-                        )}
+                        </div>
                       </div>
                     </Link>
                   ))}

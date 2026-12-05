@@ -35,7 +35,10 @@ def _error(code, message, status):
 
 
 def _user_data(user):
-    profile = UserProfile.objects.select_related('society').filter(user=user).first()
+    try:
+        profile = user.profile
+    except UserProfile.DoesNotExist:
+        profile = UserProfile.objects.select_related('society').filter(user=user).first()
     flats = list(
         user.flats.select_related('block', 'block__society').order_by(
             'block__name',

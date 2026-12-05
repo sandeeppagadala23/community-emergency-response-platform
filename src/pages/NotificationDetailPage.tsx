@@ -70,7 +70,7 @@ export const NotificationDetailPage: React.FC = () => {
       <div>
         <Link
           to="/notifications"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-action dark:text-teal-400 hover:text-action-hover"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-action dark:text-blue-400 hover:text-action-hover"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to notifications</span>
@@ -87,7 +87,7 @@ export const NotificationDetailPage: React.FC = () => {
               Received {formatIstTime(notification.created_at, 'full')}
             </p>
           </div>
-          <span className="text-xs font-mono px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-ink-muted border border-rule dark:border-rule-dark">
+          <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-ink-muted border border-rule dark:border-rule-dark">
             Read
           </span>
         </div>

@@ -107,7 +107,9 @@ def security_dashboard(request):
     profile = get_user_profile(user)
 
     # All SOS alerts visible to security (security can_view_all_sos_alerts)
-    all_sos = SOSAlert.objects.select_related('reporter', 'acknowledged_by').prefetch_related('assignments')
+    all_sos = SOSAlert.objects.select_related(
+        'reporter', 'acknowledged_by', 'resolved_by'
+    ).prefetch_related('assignments', 'reporter__flats__block')
 
     # Optimized Metrics: Single query aggregation for all SOS status metrics
     sos_metrics = all_sos.aggregate(
@@ -170,7 +172,10 @@ def security_dashboard(request):
     recent_alerts = all_sos.order_by('-created_at')[:20]
     alerts_data = []
     for alert in recent_alerts:
-        my_assignment = alert.assignments.filter(responder=user).first()
+        my_assignment = next(
+            (a for a in alert.assignments.all() if a.responder_id == user.pk),
+            None,
+        )
         serialized_alert = SOSAlertSerializer(alert).data
         # Ensure category / emergency_type and status_display are populated cleanly
         category = serialized_alert.get('category') or getattr(alert, 'category', '') or 'OTHER'
@@ -192,7 +197,7 @@ def security_dashboard(request):
     # Recent active reports (up to 15)
     recent_reports_qs = EmergencyReport.objects.select_related(
         'reporter', 'assigned_volunteer', 'responded_by'
-    ).order_by('-created_at')[:15]
+    ).prefetch_related('reporter__flats__block').order_by('-created_at')[:15]
     reports_data = []
     for report in recent_reports_qs:
         serialized_report = EmergencyReportSerializer(report).data

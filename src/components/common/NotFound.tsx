@@ -15,7 +15,7 @@ export const NotFound: React.FC<NotFoundProps> = ({
 }) => {
   return (
     <div className="max-w-md mx-auto my-12 p-6 bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark rounded-panel text-center">
-      <div className="w-10 h-10 mx-auto rounded-full bg-stone-100 dark:bg-stone-800 flex items-center justify-center text-ink-muted mb-3">
+      <div className="w-10 h-10 mx-auto rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-ink-muted mb-3">
         <HelpCircle className="w-5 h-5" strokeWidth={1.75} />
       </div>
       <h2 className="font-serif text-lg font-bold text-ink dark:text-ink-dark">

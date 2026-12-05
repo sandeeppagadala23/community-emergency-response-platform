@@ -236,7 +236,7 @@ export const IncidentDetailPage: React.FC = () => {
   );
   const canUpdateResponseStatus = isDesk || canVolunteerResolve;
   const nextStatus = isDesk
-    ? incident.status === 'OPEN'
+    ? (incident.status === 'OPEN' || incident.status === 'PENDING')
       ? 'ACKNOWLEDGED'
       : incident.status === 'ACKNOWLEDGED'
         ? 'IN_PROGRESS'
@@ -258,7 +258,7 @@ export const IncidentDetailPage: React.FC = () => {
       <div>
         <Link
           to={role === 'RESIDENT' ? '/my-incidents' : '/incidents'}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-action dark:text-teal-400 hover:text-action-hover"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-action dark:text-blue-400 hover:text-action-hover"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{role === 'RESIDENT' ? 'Back to my alerts' : 'Back to incident board'}</span>
@@ -340,7 +340,7 @@ export const IncidentDetailPage: React.FC = () => {
                         : incident.status === 'IN_PROGRESS'
                           ? `Arrival reported at ${formatIstTime(assignment.checked_in_at, isDesk ? '24h' : '12h')} · no independent confirmation on record`
                           : `Arrival reported · awaiting independent confirmation (${formatIstTime(assignment.checked_in_at, isDesk ? '24h' : '12h')})`
-                      : incident.status === 'OPEN'
+                      : incident.status === 'OPEN' || incident.status === 'PENDING'
                         ? 'Assigned · waiting for security acknowledgement'
                         : incident.status === 'ACKNOWLEDGED'
                           ? 'Assigned · ready to report arrival'
@@ -499,7 +499,7 @@ export const IncidentDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={handleResponderCheckIn}
-              disabled={isWorkflowLoading || incident.status === 'RESOLVED' || incident.status === 'CLOSED'}
+              disabled={isWorkflowLoading || incident.status === 'RESOLVED' || incident.status === 'CANCELLED' || incident.status === 'CLOSED'}
               className="rounded-control bg-action px-4 py-2 text-xs font-semibold text-white disabled:opacity-50"
             >
               {isWorkflowLoading ? 'Reporting arrival…' : 'Report arrival'}
@@ -554,7 +554,7 @@ export const IncidentDetailPage: React.FC = () => {
               <span className="block text-xs font-semibold text-ink dark:text-ink-dark mb-1">
                 Resident's Attached Note:
               </span>
-              <div className="p-3 bg-stone-50 dark:bg-stone-900 border border-rule dark:border-rule-dark rounded-control text-xs text-ink dark:text-ink-dark italic">
+              <div className="p-3 bg-slate-50 dark:bg-slate-900 border border-rule dark:border-rule-dark rounded-control text-xs text-ink dark:text-ink-dark italic">
                 {incident.description ? `"${incident.description}"` : 'No note was attached.'}
               </div>
             </div>
@@ -574,10 +574,10 @@ export const IncidentDetailPage: React.FC = () => {
                   <div className="text-[11px] text-ok font-semibold">Read</div>
                 </div>
                 <div className="p-2 rounded bg-action-light dark:bg-action-light-dark border border-action/30">
-                  <div className="font-mono text-base font-bold text-action dark:text-teal-400">
+                  <div className="font-mono text-base font-bold text-action dark:text-blue-400">
                     {incident.notifications_summary.sent}
                   </div>
-                  <div className="text-[11px] text-action dark:text-teal-400 font-semibold">Inbox</div>
+                  <div className="text-[11px] text-action dark:text-blue-400 font-semibold">Inbox</div>
                 </div>
                 <div className="p-2 rounded bg-signal-light dark:bg-signal-light-dark border border-signal/30">
                   <div className="font-mono text-base font-bold text-signal">
@@ -600,7 +600,7 @@ export const IncidentDetailPage: React.FC = () => {
             </h2>
 
             {incident.location_restricted ? (
-              <div className="p-3 bg-stone-100 dark:bg-stone-900 border border-rule dark:border-rule-dark rounded-control text-xs flex items-center gap-2 text-ink-muted">
+              <div className="p-3 bg-slate-100 dark:bg-slate-900 border border-rule dark:border-rule-dark rounded-control text-xs flex items-center gap-2 text-ink-muted">
                 <Lock className="w-4 h-4 text-ink-muted shrink-0" />
                 <span>Precise location is restricted for your role.</span>
               </div>
@@ -642,7 +642,7 @@ export const IncidentDetailPage: React.FC = () => {
             ) : (
               <div className="space-y-3">
                 {incident.location_text ? (
-                  <div className="rounded-control border border-rule bg-stone-50 p-3 text-xs text-ink dark:border-rule-dark dark:bg-stone-900 dark:text-ink-dark">
+                  <div className="rounded-control border border-rule bg-slate-50 p-3 text-xs text-ink dark:border-rule-dark dark:bg-slate-900 dark:text-ink-dark">
                     <p className="font-semibold">Address or landmark (not GPS)</p>
                     <p className="mt-1 whitespace-pre-wrap">{incident.location_text}</p>
                     <p className="mt-2 text-[11px] text-ink-muted dark:text-ink-muted-dark">
@@ -650,7 +650,7 @@ export const IncidentDetailPage: React.FC = () => {
                     </p>
                   </div>
                 ) : (
-                  <p className="rounded-control border border-rule bg-stone-50 p-3 text-xs text-ink-muted dark:border-rule-dark dark:bg-stone-900">
+                  <p className="rounded-control border border-rule bg-slate-50 p-3 text-xs text-ink-muted dark:border-rule-dark dark:bg-slate-900">
                     No GPS or address was included with this alert. Add an address or nearby landmark below.
                   </p>
                 )}
@@ -686,7 +686,7 @@ export const IncidentDetailPage: React.FC = () => {
                       type="button"
                       onClick={() => void handleSaveLocation()}
                       disabled={isSavingLocation || !locationDraft.trim()}
-                      className="inline-flex items-center gap-1.5 rounded-control border border-action px-3 py-2 text-xs font-semibold text-action disabled:opacity-50 dark:text-teal-400"
+                      className="inline-flex items-center gap-1.5 rounded-control border border-action px-3 py-2 text-xs font-semibold text-action disabled:opacity-50 dark:text-blue-400"
                     >
                       <Save className="h-3.5 w-3.5" />
                       {isSavingLocation ? 'Saving location…' : 'Save location'}

@@ -34,7 +34,7 @@ class EmergencyReportSerializer(serializers.ModelSerializer):
 
     def get_reporter_flat(self, report):
         try:
-            flats = list(report.reporter.flats.select_related('block').all())
+            flats = list(report.reporter.flats.all())
             if flats:
                 return ', '.join(f'{f.block.name}-{f.flat_number}' for f in flats)
         except Exception:

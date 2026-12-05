@@ -301,7 +301,7 @@ class GuardianContactViewSet(viewsets.ModelViewSet):
         )
         data = []
         for u in residents:
-            flats = list(u.flats.select_related("block").all())
+            flats = list(u.flats.all())
             flat_str = ", ".join(f"{f.block.name}-{f.flat_number}" for f in flats) if flats else ""
             data.append({
                 "id": u.id,

@@ -103,7 +103,7 @@ export const NotificationLogPage: React.FC = () => {
       <div>
         <Link
           to={`/incidents/${id}`}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-action dark:text-teal-400 hover:text-action-hover"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-action dark:text-blue-400 hover:text-action-hover"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Incident Detail</span>
@@ -186,7 +186,7 @@ export const NotificationLogPage: React.FC = () => {
                   setLoadError(null);
                   fetchRecords();
                 }}
-                className="mt-2 inline-flex items-center gap-1.5 font-semibold text-action dark:text-teal-400"
+                className="mt-2 inline-flex items-center gap-1.5 font-semibold text-action dark:text-blue-400"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Retry loading

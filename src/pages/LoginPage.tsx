@@ -70,7 +70,7 @@ export const LoginPage: React.FC = () => {
               required
               value={identifier}
               onChange={(event) => setIdentifier(event.target.value)}
-              className="mt-1.5 w-full rounded-control border border-rule bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-paper-dark dark:text-ink-dark"
+              className="mt-1.5 w-full rounded-control border border-rule bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-surface-dark dark:text-ink-dark"
             />
           </label>
 
@@ -86,7 +86,7 @@ export const LoginPage: React.FC = () => {
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full rounded-control border border-rule bg-paper px-3 py-2.5 pr-11 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-paper-dark dark:text-ink-dark"
+                className="w-full rounded-control border border-rule bg-surface px-3 py-2.5 pr-11 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-surface-dark dark:text-ink-dark"
               />
               <button
                 type="button"
@@ -102,7 +102,7 @@ export const LoginPage: React.FC = () => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-control bg-action px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-action/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-control bg-action px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? 'Signing in...' : 'Sign in'}
           </button>

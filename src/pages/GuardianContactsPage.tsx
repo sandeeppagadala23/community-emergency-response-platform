@@ -279,7 +279,7 @@ export const GuardianContactsPage: React.FC = () => {
                             type="button"
                             onClick={() => void requestOtp(contact.id)}
                             disabled={isSendingOtp}
-                            className="rounded-control border border-action px-3 py-1.5 text-xs font-semibold text-action disabled:opacity-50 dark:text-teal-400"
+                            className="rounded-control border border-action px-3 py-1.5 text-xs font-semibold text-action disabled:opacity-50 dark:text-blue-400"
                           >
                             {isSendingOtp && otpContactId === contact.id ? 'Requesting…' : 'Verify contact'}
                           </button>

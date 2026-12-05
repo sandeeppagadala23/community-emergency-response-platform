@@ -3,6 +3,36 @@
  * Indian Standard Time (IST, UTC+5:30) standardized display
  */
 
+const TZ = 'Asia/Kolkata';
+
+const fmt12h = new Intl.DateTimeFormat('en-IN', {
+  timeZone: TZ,
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+});
+
+const fmt24h = new Intl.DateTimeFormat('en-IN', {
+  timeZone: TZ,
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,
+});
+
+const fmtDate = new Intl.DateTimeFormat('en-IN', {
+  timeZone: TZ,
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
+const fmtMonth = new Intl.DateTimeFormat('en-IN', {
+  timeZone: TZ,
+  month: 'long',
+  year: 'numeric',
+});
+
 export function formatIstTime(
   isoDateStr?: string | null,
   mode: '12h' | '24h' | 'full' | 'relative' = '12h'
@@ -11,9 +41,6 @@ export function formatIstTime(
 
   const date = new Date(isoDateStr);
   if (isNaN(date.getTime())) return '—';
-
-  // Format in Asia/Kolkata timezone
-  const tz = 'Asia/Kolkata';
 
   if (mode === 'relative') {
     const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
@@ -29,49 +56,20 @@ export function formatIstTime(
 
   if (mode === '12h') {
     // Resident format: "2:30 PM IST"
-    const timeStr = date.toLocaleTimeString('en-IN', {
-      timeZone: tz,
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    });
-    return `${timeStr} IST`;
+    return `${fmt12h.format(date)} IST`;
   }
 
   if (mode === '24h') {
     // Security/Admin format: "14:30:15 IST"
-    const timeStr = date.toLocaleTimeString('en-IN', {
-      timeZone: tz,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    });
-    return `${timeStr} IST`;
+    return `${fmt24h.format(date)} IST`;
   }
 
   // Full format: "24 Oct 2026, 14:30 IST"
-  const dateStr = date.toLocaleDateString('en-IN', {
-    timeZone: tz,
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-  const timeStr = date.toLocaleTimeString('en-IN', {
-    timeZone: tz,
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
-  return `${dateStr}, ${timeStr} IST`;
+  return `${fmtDate.format(date)}, ${fmt12h.format(date)} IST`;
 }
 
 export function formatMonthGroup(isoDateStr: string): string {
   const date = new Date(isoDateStr);
   if (isNaN(date.getTime())) return 'Unknown Date';
-  return date.toLocaleDateString('en-IN', {
-    timeZone: 'Asia/Kolkata',
-    month: 'long',
-    year: 'numeric',
-  });
+  return fmtMonth.format(date);
 }

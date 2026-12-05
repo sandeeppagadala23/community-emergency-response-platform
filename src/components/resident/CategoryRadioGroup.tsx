@@ -19,13 +19,13 @@ export const CategoryRadioGroup: React.FC<CategoryRadioGroupProps> = ({
   const getIcon = (iconName: string) => {
     switch (iconName) {
       case 'Activity':
-        return <Activity className="w-5 h-5 text-action dark:text-teal-400 shrink-0" strokeWidth={1.75} />;
+        return <Activity className="w-5 h-5 text-action dark:text-blue-400 shrink-0" strokeWidth={1.75} />;
       case 'AlertCircle':
         return <AlertCircle className="w-5 h-5 text-warn-text dark:text-warn-text-dark shrink-0" strokeWidth={1.75} />;
       case 'Flame':
         return <Flame className="w-5 h-5 text-signal shrink-0" strokeWidth={1.75} />;
       case 'ShieldAlert':
-        return <ShieldAlert className="w-5 h-5 text-action dark:text-teal-400 shrink-0" strokeWidth={1.75} />;
+        return <ShieldAlert className="w-5 h-5 text-action dark:text-blue-400 shrink-0" strokeWidth={1.75} />;
       case 'HelpCircle':
       default:
         return <HelpCircle className="w-5 h-5 text-ink-muted dark:text-ink-muted-dark shrink-0" strokeWidth={1.75} />;
@@ -42,7 +42,7 @@ export const CategoryRadioGroup: React.FC<CategoryRadioGroupProps> = ({
           Select emergency type
         </label>
         {selected && (
-          <span className="text-xs text-action dark:text-teal-400 font-medium">Selected</span>
+          <span className="text-xs text-action dark:text-blue-400 font-medium">Selected</span>
         )}
       </div>
 
@@ -79,7 +79,7 @@ export const CategoryRadioGroup: React.FC<CategoryRadioGroupProps> = ({
                   className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
                     isSelected
                       ? 'bg-action text-white'
-                      : 'bg-stone-100 dark:bg-stone-800 text-ink-muted'
+                      : 'bg-slate-100 dark:bg-slate-800 text-ink-muted'
                   }`}
                 >
                   {getIcon(cat.iconName)}

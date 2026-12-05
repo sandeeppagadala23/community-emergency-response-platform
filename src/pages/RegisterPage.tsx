@@ -94,7 +94,7 @@ export const RegisterPage: React.FC = () => {
               maxLength={150}
               value={username}
               onChange={(event) => setUsername(event.target.value)}
-              className="mt-1.5 w-full rounded-control border border-rule bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-paper-dark dark:text-ink-dark"
+              className="mt-1.5 w-full rounded-control border border-rule bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-surface-dark dark:text-ink-dark"
             />
           </label>
 
@@ -108,7 +108,7 @@ export const RegisterPage: React.FC = () => {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="mt-1.5 w-full rounded-control border border-rule bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-paper-dark dark:text-ink-dark"
+              className="mt-1.5 w-full rounded-control border border-rule bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-surface-dark dark:text-ink-dark"
             />
           </label>
 
@@ -123,7 +123,7 @@ export const RegisterPage: React.FC = () => {
               maxLength={15}
               value={phoneNumber}
               onChange={(event) => setPhoneNumber(event.target.value)}
-              className="mt-1.5 w-full rounded-control border border-rule bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-paper-dark dark:text-ink-dark"
+              className="mt-1.5 w-full rounded-control border border-rule bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-surface-dark dark:text-ink-dark"
             />
           </label>
 
@@ -138,7 +138,7 @@ export const RegisterPage: React.FC = () => {
               minLength={8}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="mt-1.5 w-full rounded-control border border-rule bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-paper-dark dark:text-ink-dark"
+              className="mt-1.5 w-full rounded-control border border-rule bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-surface-dark dark:text-ink-dark"
             />
           </label>
 
@@ -153,14 +153,14 @@ export const RegisterPage: React.FC = () => {
               minLength={8}
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
-              className="mt-1.5 w-full rounded-control border border-rule bg-paper px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-paper-dark dark:text-ink-dark"
+              className="mt-1.5 w-full rounded-control border border-rule bg-surface px-3 py-2.5 text-sm text-ink outline-none focus:border-action focus:ring-2 focus:ring-action/20 dark:border-rule-dark dark:bg-surface-dark dark:text-ink-dark"
             />
           </label>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-control bg-action px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-action/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-control bg-action px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-action-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting ? 'Creating account...' : 'Create account'}
           </button>

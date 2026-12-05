@@ -23,7 +23,7 @@ export const LocationStatus: React.FC<LocationStatusProps> = ({
         <div className="flex items-center gap-2 overflow-hidden">
           {isLoading ? (
             <>
-              <RefreshCw className="w-4 h-4 text-action dark:text-teal-400 animate-spin shrink-0" />
+              <RefreshCw className="w-4 h-4 text-action dark:text-blue-400 animate-spin shrink-0" />
               <span className="text-ink-muted dark:text-ink-muted-dark">Getting location…</span>
             </>
           ) : location ? (
@@ -50,7 +50,7 @@ export const LocationStatus: React.FC<LocationStatusProps> = ({
             <button
               type="button"
               onClick={() => setShowHelp(true)}
-              className="text-action dark:text-teal-400 font-medium underline underline-offset-2 hover:text-action-hover focus-visible:outline-none"
+              className="text-action dark:text-blue-400 font-medium underline underline-offset-2 hover:text-action-hover focus-visible:outline-none"
             >
               Turn on location
             </button>
@@ -84,7 +84,7 @@ export const LocationStatus: React.FC<LocationStatusProps> = ({
         >
           <div className="bg-surface dark:bg-surface-dark border border-rule dark:border-rule-dark rounded-panel p-5 max-w-sm w-full shadow-modal">
             <div className="flex items-start gap-2.5 mb-3">
-              <Info className="w-5 h-5 text-action dark:text-teal-400 shrink-0 mt-0.5" />
+              <Info className="w-5 h-5 text-action dark:text-blue-400 shrink-0 mt-0.5" />
               <div>
                 <h3 id="location-help-title" className="font-serif font-bold text-base text-ink dark:text-ink-dark">
                   How to enable location
@@ -95,7 +95,7 @@ export const LocationStatus: React.FC<LocationStatusProps> = ({
               </div>
             </div>
 
-            <div className="space-y-2 text-xs text-ink-muted dark:text-ink-muted-dark bg-stone-50 dark:bg-stone-900 p-3 rounded-control my-3 border border-rule dark:border-rule-dark">
+            <div className="space-y-2 text-xs text-ink-muted dark:text-ink-muted-dark bg-slate-50 dark:bg-slate-900 p-3 rounded-control my-3 border border-rule dark:border-rule-dark">
               <p>1. Open your browser address bar (tap the lock or tune icon).</p>
               <p>2. Set <strong>Location</strong> permissions to <strong>Allow</strong>.</p>
               <p>3. Ensure GPS / Location is switched on in your phone's quick settings.</p>

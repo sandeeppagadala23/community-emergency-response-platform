@@ -4,27 +4,39 @@
 
 @layer base {
   :root {
-    --color-paper: #F5F3ED;
+    color-scheme: light;
+    --color-paper: #F2F4F7;
     --color-surface: #FFFFFF;
-    --color-ink: #30383B;
-    --color-ink-muted: #545E62;
-    --color-rule: #E3E0D8;
+    --color-ink: #1F2937;
+    --color-ink-muted: #6B7280;
+    --color-rule: #E5E7EB;
+    --color-sidebar: #101B2D;
+    --color-topnav: #172235;
     --color-signal: #B83838;
-    --color-action: #263F4A;
+    --color-action: #315D9A;
+    --color-action-hover: #264A7D;
     --color-sage: #668477;
-    --color-ok: #3F7D58;
+    --color-ok: #2E6B3F;
     --color-warn: #D69E36;
     --color-warn-text: #805812;
     --color-info: #477C9B;
     --color-sim: #5B4B8A;
+    accent-color: var(--color-action);
+    scrollbar-color: #CBD5E1 transparent;
   }
 
   .dark {
-    --color-paper: #202725;
-    --color-surface: #2A3230;
-    --color-ink: #F0F2EF;
-    --color-ink-muted: #BCC5C1;
-    --color-rule: #46514D;
+    color-scheme: dark;
+    --color-paper: #0F172A;
+    --color-surface: #1E293B;
+    --color-ink: #F1F5F9;
+    --color-ink-muted: #94A3B8;
+    --color-rule: #334155;
+    --color-sidebar: #0B1320;
+    --color-topnav: #111C2E;
+    --color-action: #4B7BC2;
+    --color-action-hover: #3B69AD;
+    scrollbar-color: var(--color-rule) transparent;
   }
 
   html {
@@ -77,29 +89,31 @@
   }
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-rule);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-ink-muted);
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-rule);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-muted);
+  }
 }
 
 .app-header {
-  background: var(--color-action);
-  border-color: var(--color-action);
+  background: var(--color-topnav);
+  border-color: rgb(255 255 255 / 12%);
   color: #fff;
 }
 
 .app-header > div > div:first-child > div:first-child {
-  border-color: rgb(255 255 255 / 25%);
+  border-color: rgb(255 255 255 / 22%);
   background: rgb(255 255 255 / 10%);
   color: #fff;
 }
@@ -111,13 +125,13 @@
 }
 
 .app-header .border-rule {
-  border-color: rgb(255 255 255 / 25%);
+  border-color: rgb(255 255 255 / 22%);
 }
 
 .app-header .role-badge {
-  background-color: #DCEAF0;
-  border: 1px solid #B9D0DB;
-  color: #244B5A;
+  background-color: #E8EEF7;
+  border: 1px solid #C7D5EB;
+  color: #172235;
   font-weight: 600;
 }
 
@@ -127,8 +141,8 @@
 }
 
 .app-sidebar {
-  background: var(--color-action);
-  border-color: var(--color-action);
+  background: var(--color-sidebar);
+  border-color: rgb(255 255 255 / 10%);
 }
 
 .app-sidebar a {
@@ -137,13 +151,13 @@
 }
 
 .app-sidebar a[aria-current="page"] {
-  background: rgb(255 255 255 / 14%);
+  background: var(--color-action);
   color: #fff;
-  box-shadow: inset 3px 0 0 #A9C3B5;
+  box-shadow: inset 3px 0 0 #93C5FD;
 }
 
 .app-sidebar a:hover:not([aria-current="page"]) {
-  background: rgb(255 255 255 / 9%);
+  background: rgb(255 255 255 / 8%);
   color: #fff;
 }
 

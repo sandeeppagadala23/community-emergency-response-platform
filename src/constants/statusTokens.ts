@@ -10,12 +10,26 @@ export interface StatusMeta {
 }
 
 export const INCIDENT_STATUS_META: Record<IncidentStatus, StatusMeta> = {
+  PENDING: {
+    label: 'Pending',
+    badgeBg: 'bg-signal-light dark:bg-signal-light-dark',
+    badgeText: 'text-signal',
+    badgeBorder: 'border-signal/30',
+    description: 'Active emergency awaiting acknowledgement.',
+  },
   OPEN: {
     label: 'Open',
     badgeBg: 'bg-signal-light dark:bg-signal-light-dark',
     badgeText: 'text-signal',
     badgeBorder: 'border-signal/30',
     description: 'Active emergency. Response in progress.',
+  },
+  CANCELLED: {
+    label: 'Cancelled',
+    badgeBg: 'bg-slate-100 dark:bg-slate-800',
+    badgeText: 'text-ink-muted dark:text-ink-muted-dark',
+    badgeBorder: 'border-rule dark:border-rule-dark',
+    description: 'Alert was cancelled.',
   },
   INVESTIGATING: {
     label: 'Investigating',
@@ -47,7 +61,7 @@ export const INCIDENT_STATUS_META: Record<IncidentStatus, StatusMeta> = {
   },
   CLOSED: {
     label: 'Closed',
-    badgeBg: 'bg-stone-100 dark:bg-stone-800',
+    badgeBg: 'bg-slate-100 dark:bg-slate-800',
     badgeText: 'text-ink-muted dark:text-ink-muted-dark',
     badgeBorder: 'border-rule dark:border-rule-dark',
     description: 'Archived record.',

@@ -160,7 +160,7 @@ export const SosHomePage: React.FC = () => {
         </div>
         <Link
           to="/reports"
-          className="inline-flex w-fit items-center justify-center rounded-control border border-action px-3 py-2 text-xs font-semibold text-action transition-colors hover:bg-action hover:text-white dark:text-teal-400"
+          className="inline-flex w-fit items-center justify-center rounded-control border border-action px-3 py-2 text-xs font-semibold text-action transition-colors hover:bg-action hover:text-white dark:text-blue-400"
         >
           Raise Complaint / Report Emergency
         </Link>

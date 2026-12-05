@@ -135,7 +135,7 @@ export class ApiClient {
       await this.csrfRefreshPromise;
       return;
     }
-    const url = `${this.baseUrl.replace(/\\+$/, '')}/api/auth/csrf/`;
+    const url = `${this.baseUrl.replace(/\/+$/, '')}/api/auth/csrf/`;
     this.csrfRefreshPromise = (async () => {
       try {
         const resp = await fetch(url, { credentials: 'include' });
@@ -157,7 +157,7 @@ export class ApiClient {
   // Core request method used by the rest of the codebase.
   // ---------------------------------------------------------------------
   async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-    const cleanBase = this.baseUrl.replace(/\\+$/, '');
+    const cleanBase = this.baseUrl.replace(/\/+$/, '');
     const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
     const url = `${cleanBase}${cleanEndpoint}`;
 

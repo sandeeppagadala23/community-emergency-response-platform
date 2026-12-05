@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { RefreshCw, AlertTriangle, X } from 'lucide-react';
 import { IncidentNotificationRecord } from '../../types/notification';
 import { ApiError } from '../../types/api';
@@ -38,7 +38,7 @@ export const RetryDialog: React.FC<RetryDialogProps> = ({
         {/* Header */}
         <div className="flex items-start justify-between pb-3 border-b border-rule dark:border-rule-dark">
           <div className="flex items-center gap-2">
-            <RefreshCw className="w-5 h-5 text-action dark:text-teal-400" strokeWidth={2} />
+            <RefreshCw className="w-5 h-5 text-action dark:text-blue-400" strokeWidth={2} />
             <h3
               id="retry-dialog-title"
               className="font-serif font-bold text-base text-ink dark:text-ink-dark"
@@ -60,13 +60,13 @@ export const RetryDialog: React.FC<RetryDialogProps> = ({
           <p className="text-sm text-ink dark:text-ink-dark">
             You are about to re-dispatch <strong>{count}</strong> failed notification
             {count > 1 ? 's' : ''} across channel{channels.length > 1 ? 's' : ''}:{' '}
-            <span className="font-mono font-semibold text-action dark:text-teal-400">
+            <span className="font-mono font-semibold text-action dark:text-blue-400">
               {channels.join(', ')}
             </span>
             .
           </p>
 
-          <div className="border border-rule dark:border-rule-dark rounded-control bg-stone-50 dark:bg-stone-900 p-3 space-y-2 text-xs">
+          <div className="border border-rule dark:border-rule-dark rounded-control bg-slate-50 dark:bg-slate-900 p-3 space-y-2 text-xs">
             <div className="font-semibold text-ink dark:text-ink-dark">Recipients affected:</div>
             {failedNotifications.map((n) => (
               <div key={n.id} className="flex items-center justify-between">
@@ -104,7 +104,7 @@ export const RetryDialog: React.FC<RetryDialogProps> = ({
             type="button"
             onClick={onClose}
             disabled={isRetrying}
-            className="px-3 py-2 text-xs font-medium rounded-control border border-rule dark:border-rule-dark text-ink dark:text-ink-dark hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
+            className="px-3 py-2 text-xs font-medium rounded-control border border-rule dark:border-rule-dark text-ink dark:text-ink-dark hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
             Cancel
           </button>

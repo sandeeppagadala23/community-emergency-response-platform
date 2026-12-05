@@ -1,12 +1,14 @@
 export type EmergencyType = 'MEDICAL' | 'FALL' | 'FIRE' | 'ACCIDENT' | 'SECURITY' | 'OTHER';
 
 export type IncidentStatus =
+  | 'PENDING'
   | 'OPEN'
   | 'ACKNOWLEDGED'
   | 'IN_PROGRESS'
   | 'INVESTIGATING'
   | 'RESOLVED'
-  | 'CLOSED';
+  | 'CLOSED'
+  | 'CANCELLED';
 
 export interface LocationData {
   latitude: number;

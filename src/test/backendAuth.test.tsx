@@ -72,7 +72,6 @@ describe('Backend sign-in', () => {
     };
     apiClient.setAuth('session_1', admin);
     vi.spyOn(apiClient, 'request')
-      .mockResolvedValueOnce({ csrfToken: 'csrf-test' })
       .mockResolvedValueOnce(resident)
       .mockResolvedValue({ ok: true });
 
@@ -107,7 +106,6 @@ describe('Backend sign-in', () => {
     };
     apiClient.setAuth('session_1', admin);
     vi.spyOn(apiClient, 'request')
-      .mockResolvedValueOnce({ csrfToken: 'csrf-test' })
       .mockResolvedValueOnce(admin);
 
     render(

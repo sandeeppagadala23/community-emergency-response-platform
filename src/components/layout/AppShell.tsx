@@ -23,11 +23,12 @@ interface AppShellProps {
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
   const { user, role, logout } = useAuth();
   const { t } = useLanguage();
-  const location = useLocation();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [unreadCount, setUnreadCount] = useState<number>(0);
   const [unreadCountUnavailable, setUnreadCountUnavailable] = useState(false);
 
+  const userId = user?.id != null ? String(user.id) : undefined;
   const isResident = role === 'RESIDENT';
 
   const handleSignOut = async () => {
@@ -60,13 +61,22 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       }
     };
 
-    void fetchUnread();
+    if (pathname !== '/notifications') {
+      void fetchUnread();
+    }
     const interval = setInterval(() => {
       void fetchUnread();
     }, 10000);
 
     const handleNotificationRead = () => {
       void fetchUnread();
+    };
+    const handleUnreadCountSync = (event: Event) => {
+      const count = (event as CustomEvent<number>).detail;
+      if (typeof count === 'number' && isMounted) {
+        setUnreadCount(count);
+        setUnreadCountUnavailable(false);
+      }
     };
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
@@ -75,15 +85,17 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     };
 
     window.addEventListener('cerp:notification_read', handleNotificationRead);
+    window.addEventListener('cerp:unread_count', handleUnreadCountSync);
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       isMounted = false;
       clearInterval(interval);
       window.removeEventListener('cerp:notification_read', handleNotificationRead);
+      window.removeEventListener('cerp:unread_count', handleUnreadCountSync);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
-  }, [user]);
+  }, [userId, pathname]);
 
   return (
     <div className="app-shell min-h-screen flex flex-col bg-paper dark:bg-paper-dark text-ink dark:text-ink-dark transition-colors duration-150">
@@ -94,7 +106,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       <header className="app-header border-b border-rule dark:border-rule-dark bg-surface dark:bg-surface-dark px-4 py-3 shrink-0">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-control bg-paper dark:bg-stone-900 border border-rule dark:border-rule-dark flex items-center justify-center text-signal">
+            <div className="w-8 h-8 rounded-control bg-paper dark:bg-slate-900 border border-rule dark:border-rule-dark flex items-center justify-center text-signal">
               <Shield className="w-4 h-4" strokeWidth={2.5} />
             </div>
             <div>
@@ -286,7 +298,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               className={({ isActive }) =>
                 `flex min-w-[58px] min-h-[48px] flex-col items-center justify-center px-1 py-1 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'text-action dark:text-teal-400'
+                    ? 'text-action dark:text-blue-400'
                     : 'text-ink-muted dark:text-ink-muted-dark hover:text-ink'
                 }`
               }
@@ -301,7 +313,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               className={({ isActive }) =>
                 `flex min-w-[58px] min-h-[48px] flex-col items-center justify-center px-1 py-1 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'text-action dark:text-teal-400'
+                    ? 'text-action dark:text-blue-400'
                     : 'text-ink-muted dark:text-ink-muted-dark hover:text-ink'
                 }`
               }
@@ -316,7 +328,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               className={({ isActive }) =>
                 `flex min-w-[58px] min-h-[48px] flex-col items-center justify-center px-1 py-1 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'text-action dark:text-teal-400'
+                    ? 'text-action dark:text-blue-400'
                     : 'text-ink-muted dark:text-ink-muted-dark hover:text-ink'
                 }`
               }
@@ -329,7 +341,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               className={({ isActive }) =>
                 `relative flex min-w-[58px] min-h-[48px] flex-col items-center justify-center px-1 py-1 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'text-action dark:text-teal-400'
+                    ? 'text-action dark:text-blue-400'
                     : 'text-ink-muted dark:text-ink-muted-dark hover:text-ink'
                 }`
               }
@@ -363,7 +375,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 className={({ isActive }) =>
                   `flex min-h-[48px] flex-col items-center justify-center py-1 px-4 text-xs font-semibold transition-colors ${
                     isActive
-                      ? 'text-action dark:text-teal-400'
+                      ? 'text-action dark:text-blue-400'
                       : 'text-ink-muted dark:text-ink-muted-dark'
                   }`
                 }
@@ -377,7 +389,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 className={({ isActive }) =>
                   `flex min-h-[48px] flex-col items-center justify-center py-1 px-4 text-xs font-semibold transition-colors ${
                     isActive
-                      ? 'text-action dark:text-teal-400'
+                      ? 'text-action dark:text-blue-400'
                       : 'text-ink-muted dark:text-ink-muted-dark'
                   }`
                 }
@@ -392,7 +404,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               className={({ isActive }) =>
                 `flex min-h-[48px] flex-col items-center justify-center py-1 px-3 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'text-action dark:text-teal-400'
+                    ? 'text-action dark:text-blue-400'
                     : 'text-ink-muted dark:text-ink-muted-dark'
                 }`
               }
@@ -406,7 +418,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               className={({ isActive }) =>
                 `relative flex min-h-[48px] flex-col items-center justify-center py-1 px-4 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'text-action dark:text-teal-400'
+                    ? 'text-action dark:text-blue-400'
                     : 'text-ink-muted dark:text-ink-muted-dark'
                 }`
               }
@@ -444,7 +456,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               className={({ isActive }) =>
                 `flex min-h-[48px] flex-col items-center justify-center px-3 py-1 text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'text-action dark:text-teal-400'
+                    ? 'text-action dark:text-blue-400'
                     : 'text-ink-muted dark:text-ink-muted-dark'
                 }`
               }

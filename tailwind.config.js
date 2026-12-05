@@ -9,24 +9,32 @@ export default {
     extend: {
       colors: {
         paper: {
-          DEFAULT: '#F5F3ED',
-          dark: '#202725',
+          DEFAULT: '#F2F4F7',
+          dark: '#0F172A',
         },
         surface: {
           DEFAULT: '#FFFFFF',
-          dark: '#2A3230',
-          alt: '#EFEEE8',
-          'alt-dark': '#323B38',
+          dark: '#1E293B',
+          alt: '#F8FAFC',
+          'alt-dark': '#283548',
         },
         ink: {
-          DEFAULT: '#30383B',
-          dark: '#F0F2EF',
-          muted: '#545E62',
-          'muted-dark': '#BCC5C1',
+          DEFAULT: '#1F2937',
+          dark: '#F1F5F9',
+          muted: '#6B7280',
+          'muted-dark': '#94A3B8',
         },
         rule: {
-          DEFAULT: '#E3E0D8',
-          dark: '#46514D',
+          DEFAULT: '#E5E7EB',
+          dark: '#334155',
+        },
+        sidebar: {
+          DEFAULT: '#101B2D',
+          dark: '#0B1320',
+        },
+        topnav: {
+          DEFAULT: '#172235',
+          dark: '#111C2E',
         },
         signal: {
           DEFAULT: '#B83838',
@@ -35,13 +43,13 @@ export default {
           'light-dark': '#402626',
         },
         action: {
-          DEFAULT: '#263F4A',
-          hover: '#1D333C',
-          light: '#EAF0F1',
-          'light-dark': '#263B42',
+          DEFAULT: '#315D9A',
+          hover: '#264A7D',
+          light: '#EBF1F9',
+          'light-dark': '#1E324D',
         },
         ok: {
-          DEFAULT: '#3F7D58',
+          DEFAULT: '#2E6B3F',
           light: '#EDF4EF',
           'light-dark': '#263D2E',
         },

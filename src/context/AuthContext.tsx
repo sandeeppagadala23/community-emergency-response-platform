@@ -48,13 +48,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return null;
   });
 
-  const [isLoading, setIsLoading] = useState(() =>
-    Boolean(
-      apiClient.getToken()
-      && !apiClient.getToken()?.startsWith('demo_')
-      && apiClient.getCurrentUser(),
-    ),
-  );
+  // Render immediately from verified tab session cache while validating with /api/auth/me/
+  // in the background so protected routes do not block first paint behind a session spinner.
+  const [isLoading, setIsLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -68,8 +64,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     let active = true;
     apiClient
-      .request('/api/auth/csrf/')
-      .then(() => apiClient.request<BackendUser>('/api/auth/me/'))
+      .request<BackendUser>('/api/auth/me/')
       .then((backendUser) => {
         if (!active) return;
         const authenticatedUser = normalizeUser(backendUser);
@@ -82,9 +77,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         apiClient.clearAuth();
         setUser(null);
         setAuthError(apiClient.normalizeError(error).message);
-      })
-      .finally(() => {
-        if (active) setIsLoading(false);
       });
 
     return () => {

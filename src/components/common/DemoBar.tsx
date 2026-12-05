@@ -16,20 +16,20 @@ export const DemoBar: React.FC = () => {
   return (
     <aside
       aria-label="Application Controls"
-      className="bg-stone-900 text-stone-200 text-xs border-b border-stone-800 px-3 py-1.5 z-40 transition-colors"
+      className="bg-sidebar text-slate-200 text-xs border-b border-white/10 px-3 py-1.5 z-40 transition-colors"
     >
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
         {/* Active backend role */}
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-stone-400 font-semibold flex items-center gap-1">
-            <User className="w-3 h-3 text-action-light" />
+          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-300 font-semibold flex items-center gap-1">
+            <User className="w-3 h-3 text-sky-300" />
             <span>{role || 'No active session'}</span>
           </span>
 
-          <span className="hidden sm:inline text-stone-500">|</span>
+          <span className="hidden sm:inline text-slate-500">|</span>
 
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-stone-300">
-            <Server className="h-3 w-3 text-teal-300" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-200">
+            <Server className="h-3 w-3 text-sky-300" />
             {isMockMode ? 'Local demo data' : 'Django API · Port 8001'}
           </span>
           {isMockMode && (
@@ -58,17 +58,17 @@ export const DemoBar: React.FC = () => {
             to="/design-system"
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] transition-colors ${
               location.pathname === '/design-system'
-                ? 'bg-stone-800 text-white border-stone-600'
-                : 'text-stone-300 hover:text-white border-stone-700 hover:border-stone-500'
+                ? 'bg-action text-white border-white/25'
+                : 'text-slate-200 hover:text-white border-white/15 hover:border-white/30'
             }`}
           >
-            <Palette className="w-3 h-3 text-teal-400" />
+            <Palette className="w-3 h-3 text-sky-300" />
             <span>Design Tokens</span>
           </Link>
 
           {/* Language Switcher */}
           <div className="flex items-center gap-1">
-            <Globe className="w-3 h-3 text-stone-400" />
+            <Globe className="w-3 h-3 text-slate-300" />
             <label htmlFor="demo-language-select" className="sr-only">
               Select Interface Language
             </label>
@@ -78,7 +78,7 @@ export const DemoBar: React.FC = () => {
               value={language}
               onChange={(e) => setLanguage(e.target.value as Language)}
               aria-label="Select Interface Language"
-              className="bg-stone-800 text-stone-200 text-[11px] px-1 py-0.5 rounded border border-stone-700 cursor-pointer"
+              className="bg-topnav text-slate-100 text-[11px] px-1 py-0.5 rounded border border-white/15 cursor-pointer"
             >
               <option value="en">English</option>
               <option value="hi">हिंदी</option>
@@ -91,12 +91,12 @@ export const DemoBar: React.FC = () => {
             onClick={toggleTheme}
             aria-label="Toggle Security Desk Dark Mode"
             title="Toggle theme (Light / Dark Security Desk)"
-            className="p-1 text-stone-400 hover:text-white rounded hover:bg-stone-800 transition-colors"
+            className="p-1 text-slate-300 hover:text-white rounded hover:bg-white/10 transition-colors"
           >
             {theme === 'dark' ? (
               <Sun className="w-3.5 h-3.5 text-amber-400" />
             ) : (
-              <Moon className="w-3.5 h-3.5 text-teal-300" />
+              <Moon className="w-3.5 h-3.5 text-sky-300" />
             )}
           </button>
         </div>

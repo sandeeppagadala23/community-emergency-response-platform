@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { securityService } from '../services/securityService';
 import { incidentService } from '../services/incidentService';
@@ -51,9 +51,9 @@ function statusColor(status?: string | null): string {
       return 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300';
     case 'CANCELLED':
     case 'CLOSED':
-      return 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400';
+      return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
     default:
-      return 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400';
+      return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
   }
 }
 
@@ -70,7 +70,7 @@ function etColor(type?: string | null): string {
     case 'ACCIDENT':
       return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300';
     default:
-      return 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400';
+      return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
   }
 }
 
@@ -107,8 +107,14 @@ const SecurityDashboardView: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const inFlightRef = useRef(false);
 
-  const loadDashboard = useCallback(async () => {
+  const loadDashboard = useCallback(async (silent = false) => {
+    if (inFlightRef.current) return;
+    if (silent && typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+      return;
+    }
+    inFlightRef.current = true;
     setError(null);
     try {
       const result = await securityService.getDashboard();
@@ -120,16 +126,26 @@ const SecurityDashboardView: React.FC = () => {
           : 'Failed to load dashboard data.';
       setError(msg);
     } finally {
+      inFlightRef.current = false;
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    void loadDashboard();
+    void loadDashboard(false);
     const interval = setInterval(() => {
-      void loadDashboard();
+      void loadDashboard(true);
     }, 30_000);
-    return () => clearInterval(interval);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void loadDashboard(true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, [loadDashboard]);
 
   // Alert actions
@@ -139,25 +155,7 @@ const SecurityDashboardView: React.FC = () => {
     setActionError(null);
     try {
       await incidentService.transitionIncident(String(alertId), 'ACKNOWLEDGED');
-      await loadDashboard();
-    } catch (err: unknown) {
-      const msg =
-        err && typeof err === 'object' && 'message' in err
-          ? String((err as { message: unknown }).message)
-          : 'Action failed. Please try again.';
-      setActionError(msg);
-    } finally {
-      setActionLoading(null);
-    }
-  };
-
-  const handleResolve = async (alertId: number) => {
-    const key = `resolve-${alertId}`;
-    setActionLoading(key);
-    setActionError(null);
-    try {
-      await incidentService.transitionIncident(String(alertId), 'RESOLVED');
-      await loadDashboard();
+      await loadDashboard(false);
     } catch (err: unknown) {
       const msg =
         err && typeof err === 'object' && 'message' in err
@@ -295,13 +293,13 @@ const SecurityDashboardView: React.FC = () => {
         <MetricCard
           label="Cancelled"
           value={metrics.cancelled}
-          accent="border-l-stone-400"
+          accent="border-l-slate-400"
           icon={<XCircle className="w-4 h-4" />}
         />
         <MetricCard
           label="Assigned to Me"
           value={metrics.assigned_to_me}
-          accent="border-l-teal-500"
+          accent="border-l-action"
           icon={<Users className="w-4 h-4" />}
         />
         <MetricCard
@@ -334,7 +332,6 @@ const SecurityDashboardView: React.FC = () => {
           <div className="space-y-3">
             {live_alerts.map((alert) => {
               const isAcking = actionLoading === `ack-${alert.id}`;
-              const isResolving = actionLoading === `resolve-${alert.id}`;
               const alertCategory = alert.emergency_type || alert.category || 'OTHER';
               const alertStatus = alert.status || 'PENDING';
               const alertStatusDisplay = alert.status_display || alertStatus;
@@ -361,7 +358,7 @@ const SecurityDashboardView: React.FC = () => {
                         {alertStatusDisplay}
                       </span>
                       {alert.assigned_to_me && (
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-teal-100 text-teal-800 dark:bg-teal-900/30 dark:text-teal-300">
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-action-light text-action dark:bg-action-light-dark dark:text-blue-300">
                           Assigned to Me
                         </span>
                       )}
@@ -404,20 +401,7 @@ const SecurityDashboardView: React.FC = () => {
                         Acknowledge
                       </button>
                     )}
-                    {(alertStatus === 'ACKNOWLEDGED' || alertStatus === 'IN_PROGRESS') && (
-                      <button
-                        disabled={isResolving}
-                        onClick={() => void handleResolve(alert.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-control bg-green-600 text-white text-xs font-semibold hover:bg-green-700 disabled:opacity-50 transition-colors"
-                      >
-                        {isResolving ? (
-                          <RefreshCw className="w-3 h-3 animate-spin" />
-                        ) : (
-                          <CheckCircle2 className="w-3 h-3" />
-                        )}
-                        Mark Resolved
-                      </button>
-                    )}
+                    {/* Resolved and further status transitions are handled on the incident detail page */}
                     <Link
                       to={`/incidents/${alert.id}`}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-control border border-rule dark:border-rule-dark text-xs font-semibold text-ink-muted dark:text-ink-muted-dark hover:border-action hover:text-action transition-colors"
@@ -471,7 +455,7 @@ const SecurityDashboardView: React.FC = () => {
                       <span className="text-xs font-mono text-ink-muted dark:text-ink-muted-dark">
                         #{report.id}
                       </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                         {reportCategory}
                       </span>
                       <span
@@ -505,10 +489,10 @@ const SecurityDashboardView: React.FC = () => {
 
                   <div className="mt-3">
                     <Link
-                      to="/reports"
+                      to={`/reports#report-${report.id}`}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-control border border-rule dark:border-rule-dark text-xs font-semibold text-ink-muted dark:text-ink-muted-dark hover:border-action hover:text-action transition-colors"
                     >
-                      View Reports
+                      View Report
                     </Link>
                   </div>
                 </div>

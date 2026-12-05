@@ -9,6 +9,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
+      strategies: 'injectManifest',
       srcDir: 'src',
       filename: 'sw.ts',
       injectRegister: false,
@@ -18,8 +19,8 @@ export default defineConfig({
         short_name: 'EmergencyApp',
         description:
           'Community Emergency Response Platform for incident coordination and emergency support.',
-        theme_color: '#FAF7F2',
-        background_color: '#FAF7F2',
+        theme_color: '#172235',
+        background_color: '#F2F4F7',
         display: 'standalone',
         start_url: '/',
         scope: '/',
@@ -32,15 +33,6 @@ export default defineConfig({
       },
       injectManifest: {
         globPatterns: ['**/*.{html,js,css,svg,png,woff2}'],
-      },
-      // Ensure API requests are forwarded with credentials.
-      workbox: {
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.startsWith('/api/'),
-            handler: 'NetworkOnly'
-          },
-        ],
       },
     }),
   ],

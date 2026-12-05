@@ -23,7 +23,7 @@ class SOSAlertSerializer(serializers.ModelSerializer):
 
     def get_resident_flat(self, alert):
         try:
-            flats = list(alert.reporter.flats.select_related('block').all())
+            flats = list(alert.reporter.flats.all())
             if flats:
                 return ', '.join(f'{f.block.name}-{f.flat_number}' for f in flats)
         except Exception:

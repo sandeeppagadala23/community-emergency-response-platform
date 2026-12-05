@@ -6,7 +6,7 @@ import { StatusBadge } from '../components/common/StatusBadge';
 import { EmptyState } from '../components/common/EmptyState';
 import { SkeletonRow } from '../components/common/Skeleton';
 import { formatIstTime, formatMonthGroup } from '../utils/dateUtils';
-import { ChevronRight, Clock, AlertTriangle } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 export const MyIncidentsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -83,7 +83,7 @@ export const MyIncidentsPage: React.FC = () => {
                     }}
                     role="button"
                     tabIndex={0}
-                    className="p-4 hover:bg-stone-50 dark:hover:bg-stone-800/40 cursor-pointer transition-colors flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:bg-stone-50"
+                    className="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer transition-colors flex items-center justify-between gap-3 focus-visible:outline-none focus-visible:bg-slate-50"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ export const MyIncidentsPage: React.FC = () => {
                         )}
                       </div>
 
-                      <div className="font-mono text-[11px] text-action dark:text-teal-400">
+                      <div className="font-mono text-[11px] text-action dark:text-blue-400">
                         {inc.id}
                       </div>
                     </div>

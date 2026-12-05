@@ -9,30 +9,32 @@ import { StatusStepper } from '../components/resident/StatusStepper';
 import { ErrorBanner } from '../components/common/ErrorBanner';
 import { EmptyState } from '../components/common/EmptyState';
 import { EmergencyType } from '../types/incident';
-import { Palette, Shield, Info, Type, Layers } from 'lucide-react';
+import { Palette } from 'lucide-react';
+
+const SAMPLE_CAPTURED_AT = '2026-12-05T10:00:00.000Z';
 
 export const DesignSystemPage: React.FC = () => {
   const [selectedCat, setSelectedCat] = useState<EmergencyType | null>('MEDICAL');
   const [sosTriggerCount, setSosTriggerCount] = useState<number>(0);
 
   const colorTokens = [
-    { name: 'paper', hex: '#FAF7F2', desc: 'Page background (warm off-white, not pure white)' },
-    { name: 'surface', hex: '#FFFFFF', desc: 'Panels, card surfaces, table rows' },
-    { name: 'ink', hex: '#1C1A17', desc: 'Primary readable text' },
-    { name: 'ink-muted', hex: '#5E584F', desc: 'Secondary text (passes 4.5:1 contrast)' },
-    { name: 'rule', hex: '#DDD6CA', desc: 'Dividers, 1px rules and borders' },
-    { name: 'signal', hex: '#C8281E', desc: 'SOS button, critical status only' },
-    { name: 'action', hex: '#1F4E5F', desc: 'Primary buttons, links (deep teal-blue)' },
+    { name: 'sidebar', hex: '#101B2D', desc: 'Left navigation rail background' },
+    { name: 'topnav', hex: '#172235', desc: 'Top application header bar' },
+    { name: 'paper', hex: '#F2F4F7', desc: 'Main application background' },
+    { name: 'surface', hex: '#FFFFFF', desc: 'Panels, cards, and form surfaces' },
+    { name: 'ink', hex: '#1F2937', desc: 'Primary readable text' },
+    { name: 'ink-muted', hex: '#6B7280', desc: 'Secondary text' },
+    { name: 'rule', hex: '#E5E7EB', desc: 'Dividers, 1px rules and borders' },
+    { name: 'signal', hex: '#B83838', desc: 'SOS button, critical status only' },
+    { name: 'action', hex: '#315D9A', desc: 'Active navigation, primary buttons, links' },
     { name: 'ok', hex: '#2E6B3F', desc: 'Delivered, resolved states' },
-    { name: 'warn', hex: '#A86500', desc: 'Pending, location unavailable' },
-    { name: 'sim', hex: '#5B4B8A', desc: '“Simulated” provider badge only' },
   ];
 
   return (
     <div className="max-w-5xl mx-auto space-y-10 pb-16">
       {/* Title */}
       <div className="border-b border-rule dark:border-rule-dark pb-4">
-        <div className="flex items-center gap-2 text-action dark:text-teal-400 mb-1">
+        <div className="flex items-center gap-2 text-action dark:text-blue-400 mb-1">
           <Palette className="w-5 h-5" />
           <span className="font-mono text-xs uppercase tracking-wider font-semibold">
             CERP Design System & Component Reference
@@ -101,7 +103,7 @@ export const DesignSystemPage: React.FC = () => {
             <span className="text-[11px] font-mono text-ink-muted uppercase tracking-wider">
               Data & IDs (IBM Plex Mono / JetBrains Mono)
             </span>
-            <div className="font-mono text-xs text-action dark:text-teal-400">
+            <div className="font-mono text-xs text-action dark:text-blue-400">
               INC-2026-BLR-1082 · 12.92490° N, 77.67480° E · 14:30:15 IST
             </div>
           </div>
@@ -206,7 +208,7 @@ export const DesignSystemPage: React.FC = () => {
                 latitude: 12.9249,
                 longitude: 77.6748,
                 accuracy: 12,
-                captured_at: new Date().toISOString(),
+                captured_at: SAMPLE_CAPTURED_AT,
               }}
               isLoading={false}
               onRetry={() => {}}

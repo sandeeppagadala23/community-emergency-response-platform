@@ -12,16 +12,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-def _environment_list(name, default):
+def _environment_list(name: str, default: str) -> list[str]:
+    raw_value = os.environ.get(name)
+    source = default if raw_value is None else raw_value
     return [
         value.strip().rstrip("/")
-        for value in os.environ.get(name, default).split(",")
+        for value in source.split(",")
         if value.strip()
     ]
 
 
-def _environment_bool(name, default="false"):
-    return os.environ.get(name, default).strip().lower() in {
+def _environment_bool(name: str, default: str = "false") -> bool:
+    raw_value = os.environ.get(name)
+    source = default if raw_value is None else raw_value
+    return source.strip().lower() in {
         "1", "true", "yes", "on"
     }
 
@@ -170,7 +174,7 @@ if DATABASE_URL:
         "default": {
             "ENGINE": "django.db.backends.postgresql",
             "NAME": database_name,
-            "USER": unquote(parsed_database_url.username),
+            "USER": unquote(parsed_database_url.username or ""),
             "PASSWORD": unquote(parsed_database_url.password or ""),
             "HOST": parsed_database_url.hostname,
             "PORT": parsed_database_url.port or 5432,

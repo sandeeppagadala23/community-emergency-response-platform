@@ -24,7 +24,9 @@ def user_from_api_session_key(session_key):
         return None
 
     try:
-        user = get_user_model()._default_manager.get(
+        user = get_user_model()._default_manager.select_related(
+            "profile", "profile__society"
+        ).get(
             pk=user_id,
             is_active=True,
         )
