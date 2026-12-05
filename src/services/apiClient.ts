@@ -6,10 +6,19 @@ import { clearPrivateCacheForSession } from '../pwa/privateCache';
  * API client used throughout the application. Handles authentication tokens,
  * CSRF protection, and generic error normalization.
  */
+function resolveDefaultBaseUrl(): string {
+  // In production builds, use relative same-origin paths so Vercel rewrites
+  // proxy API requests to the backend and keep CSRF cookies first-party.
+  if (!import.meta.env.DEV) {
+    return '';
+  }
+  return import.meta.env.VITE_API_BASE_URL ?? '';
+}
+
 export class ApiClient {
   private token: string | null = null;
   private currentUser: UserProfile | null = null;
-  private baseUrl: string = import.meta.env.VITE_API_BASE_URL ?? '';
+  private baseUrl: string = resolveDefaultBaseUrl();
 
   /** Endpoints that require the CSRF cookie and header */
   private static readonly csrfCookieEndpoints = new Set([
@@ -47,7 +56,7 @@ export class ApiClient {
   }
 
   resetBaseUrl() {
-    this.setBaseUrl(import.meta.env.VITE_API_BASE_URL ?? '');
+    this.setBaseUrl(resolveDefaultBaseUrl());
   }
 
   getBaseUrl(): string {

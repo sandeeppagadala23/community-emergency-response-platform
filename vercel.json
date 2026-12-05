@@ -1,5 +1,17 @@
 {
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://community-emergency-response-platform-j6vg.onrender.com/api/$1"
+    },
+    {
+      "source": "/alerts/(.*)",
+      "destination": "https://community-emergency-response-platform-j6vg.onrender.com/alerts/$1"
+    },
+    {
+      "source": "/reports/api/(.*)",
+      "destination": "https://community-emergency-response-platform-j6vg.onrender.com/reports/api/$1"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
